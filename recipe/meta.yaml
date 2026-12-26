@@ -1,12 +1,12 @@
-{% set version = "1.2.2" %}
+{% set version = "1.2.3" %}
 
 package:
   name: throttler
   version: {{ version }}
 
 source:
-  url: https://github.com/uburuntu/throttler/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 753bf1954f8580ca6ea7a9787dbacbe29f0da8fb32598a2386a3f04497d00ad9
+  url: https://pypi.org/packages/source/t/throttler/throttler-{{ version }}.tar.gz
+  sha256: d2f5b0b499d62f1fc984dcac8043450b606549b0097753a9c8a707f7427c27e1
 
 build:
   noarch: python
@@ -15,16 +15,18 @@ build:
 
 requirements:
   host:
-    - python >=3.6
+    - python {{ python_min }}
     - pip
+    - setuptools >=61
   run:
-    - python >=3.6
+    - python >={{ python_min }}
 
 test:
   imports:
     - throttler
   requires:
     - pip
+    - python {{ python_min }}
   commands:
     - pip check
 
